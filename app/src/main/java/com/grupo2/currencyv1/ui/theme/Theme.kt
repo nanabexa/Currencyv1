@@ -1,58 +1,70 @@
 package com.grupo2.currencyv1.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+/**
+ * Solo modo claro, con los tres colores de la marca. No usa colores dinámicos del sistema
+ * (Material You) para que la app se vea igual en todos los teléfonos.
+ */
+private val LightColors = lightColorScheme(
+    primary = Brown,
+    onPrimary = Cream,
+    primaryContainer = CardTone,
+    onPrimaryContainer = Brown,
+    secondary = Brown,
+    onSecondary = Cream,
+    secondaryContainer = Brown,        // chips y selectores seleccionados
+    onSecondaryContainer = Cream,
+    tertiary = Red,
+    onTertiary = Cream,
+    tertiaryContainer = Red,
+    onTertiaryContainer = Cream,
+    background = Cream,
+    onBackground = Brown,
+    surface = Cream,
+    onSurface = Brown,
+    surfaceVariant = CardTone,
+    onSurfaceVariant = Muted,
+    surfaceTint = Brown,
+    inverseSurface = Brown,
+    inverseOnSurface = Cream,
+    inversePrimary = Cream,
+    error = ErrorRed,
+    onError = Cream,
+    errorContainer = ErrorSoft,
+    onErrorContainer = ErrorRed,
+    outline = OutlineTone,
+    outlineVariant = OutlineSoft,
+    scrim = Brown,
+    surfaceBright = Cream,
+    surfaceDim = CardTone,
+    surfaceContainerLowest = CreamLight,
+    surfaceContainerLow = Cream,
+    surfaceContainer = Cream,          // barra de navegación
+    surfaceContainerHigh = CreamLight, // diálogos
+    surfaceContainerHighest = CardTone // tarjetas
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+/** Formas más redondeadas: tarjetas de 20 dp y diálogos de 28 dp. */
+private val AppShapes = Shapes(
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(20.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(28.dp)
 )
 
 @Composable
-fun CurrencyV1Theme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
+fun CurrencyV1Theme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
+        colorScheme = LightColors,
+        typography = AppTypography,
+        shapes = AppShapes,
         content = content
     )
 }

@@ -36,10 +36,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.grupo2.currencyv1.CurrencyApplication
-import com.grupo2.currencyv1.ui.budget.BudgetRoute
 import com.grupo2.currencyv1.ui.common.AppIcons
 import com.grupo2.currencyv1.ui.history.HistoryRoute
-import com.grupo2.currencyv1.ui.home.HomeRoute
+import com.grupo2.currencyv1.ui.plan.PlanRoute
+import com.grupo2.currencyv1.ui.today.TodayRoute
 import com.grupo2.currencyv1.ui.quick.QuickExpenseSheet
 import com.grupo2.currencyv1.ui.settings.SettingsHost
 import com.grupo2.currencyv1.ui.settings.SettingsPage
@@ -101,17 +101,22 @@ fun AppRoot() {
         ) { padding ->
             Box(Modifier.padding(padding).fillMaxSize()) {
                 when (tab) {
-                    TAB_HOME -> HomeRoute(
+                    TAB_HOME -> TodayRoute(
+                        onOpenSettings = { settings = SettingsPage.MENU.name },
                         onGoToIncomes = { settings = SettingsPage.INCOMES.name },
                         onGoToBudget = { settings = SettingsPage.BUDGET.name }
                     )
-                    // Provisional: el Plan completo llega en la iteración D3.
-                    TAB_PLAN -> BudgetRoute()
+                    TAB_PLAN -> PlanRoute(
+                        onOpenSettings = { settings = SettingsPage.MENU.name },
+                        onGoToIncomes = { settings = SettingsPage.INCOMES.name },
+                        onGoToBudget = { settings = SettingsPage.BUDGET.name }
+                    )
                     TAB_GOALS -> GoalsPlaceholder()
                     else -> HistoryRoute()
                 }
-                // Ícono de Ajustes, arriba a la derecha, a la altura de la barra superior de cada pantalla.
-                IconButton(
+                // Hoy y Plan ya traen su propio engrane en el encabezado. Metas e Historial todavía usan
+                // la barra superior de antes (se rediseñan en D4), así que ahí el engrane flota encima.
+                if (tab == TAB_GOALS || tab == TAB_HISTORY) IconButton(
                     onClick = { settings = SettingsPage.MENU.name },
                     modifier = Modifier
                         .align(Alignment.TopEnd)

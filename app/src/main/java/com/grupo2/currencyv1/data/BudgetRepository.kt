@@ -173,9 +173,10 @@ class BudgetRepository(
     // ---------------- RC-09: cierre de periodos ----------------
 
     /**
-     * Si ya empezó un periodo nuevo, cierra los anteriores: el sobrante positivo de cada uno pasa al
-     * ahorro acumulado y el periodo de inicio avanza. Un disponible negativo no se arrastra.
-     * Es seguro llamarla muchas veces. Se ejecuta cada vez que se abre la app.
+     * Si ya empezó un periodo nuevo, cierra los anteriores (RC-09): el monto reservado como ahorro y el
+     * sobrante positivo de cada uno pasan al ahorro acumulado, y el periodo de inicio avanza. Un
+     * disponible negativo no se arrastra (el ahorro reservado sí cuenta). Es seguro llamarla muchas
+     * veces. Se ejecuta cada vez que se abre la app.
      */
     suspend fun closeElapsedPeriods() {
         val presupuesto = presupuestoDao.get() ?: return
@@ -187,7 +188,7 @@ class BudgetRepository(
         var acumulado = presupuesto.ahorroAcumuladoCentavos
         while (inicio < currentStart) {
             val range = currentPayPeriod(days, inicio)
-            acumulado += leftoverOf(range, presupuesto).centavos
+            acumulado += savedInPeriod(range, presupuesto).centavos
             inicio = range.end.plusDays(1)
         }
 
@@ -197,10 +198,11 @@ class BudgetRepository(
     }
 
     /**
-     * Sobrante de un periodo ya terminado. Usa los salarios y gastos fijos vigentes al final de ese
-     * periodo (aproximación: si hubo cambios intermedios, no se reconstruyen).
+     * Lo que pasa al ahorro al cerrar un periodo: el ahorro reservado más el sobrante (si es positivo).
+     * Usa los salarios y gastos fijos vigentes al final de ese periodo (aproximación: si hubo cambios
+     * intermedios, no se reconstruyen).
      */
-    private suspend fun leftoverOf(range: PayPeriodRange, presupuesto: PresupuestoEntity): Money {
+    private suspend fun savedInPeriod(range: PayPeriodRange, presupuesto: PresupuestoEntity): Money {
         val salaries = ingresoDao.getSalariosVigentes(range.end)
         val period = salaries.firstOrNull()?.periodo ?: return Money.ZERO
 
@@ -212,6 +214,7 @@ class BudgetRepository(
         val extras = Money(ingresoDao.totalExtras(range.start, range.end))
         val gastado = Money(gastoDao.totalVariables(range.start, range.end))
         val disponible = breakdown.variables + extras - gastado
-        return if (disponible > Money.ZERO) disponible else Money.ZERO
+        val sobrante = if (disponible > Money.ZERO) disponible else Money.ZERO
+        return breakdown.ahorro + sobrante
     }
 }

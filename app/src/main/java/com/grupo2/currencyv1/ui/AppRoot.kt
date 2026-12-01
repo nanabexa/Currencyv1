@@ -10,18 +10,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -30,13 +22,11 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.grupo2.currencyv1.CurrencyApplication
-import com.grupo2.currencyv1.ui.common.AppIcons
+import com.grupo2.currencyv1.ui.goals.GoalsRoute
 import com.grupo2.currencyv1.ui.history.HistoryRoute
 import com.grupo2.currencyv1.ui.plan.PlanRoute
 import com.grupo2.currencyv1.ui.today.TodayRoute
@@ -111,19 +101,11 @@ fun AppRoot() {
                         onGoToIncomes = { settings = SettingsPage.INCOMES.name },
                         onGoToBudget = { settings = SettingsPage.BUDGET.name }
                     )
-                    TAB_GOALS -> GoalsPlaceholder()
-                    else -> HistoryRoute()
-                }
-                // Hoy y Plan ya traen su propio engrane en el encabezado. Metas e Historial todavía usan
-                // la barra superior de antes (se rediseñan en D4), así que ahí el engrane flota encima.
-                if (tab == TAB_GOALS || tab == TAB_HISTORY) IconButton(
-                    onClick = { settings = SettingsPage.MENU.name },
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .windowInsetsPadding(WindowInsets.statusBars)
-                        .size(64.dp)
-                ) {
-                    Icon(AppIcons.Gear, contentDescription = "Ajustes")
+                    TAB_GOALS -> GoalsRoute(
+                        onOpenSettings = { settings = SettingsPage.MENU.name },
+                        onGoToBudget = { settings = SettingsPage.BUDGET.name }
+                    )
+                    else -> HistoryRoute(onOpenSettings = { settings = SettingsPage.MENU.name })
                 }
             }
         }
@@ -150,19 +132,5 @@ fun AppRoot() {
                 TextButton(onClick = container.alertEngine::dismissInAppAlert) { Text("Entendido") }
             }
         )
-    }
-}
-
-/** Provisional hasta la iteración D4, donde se diseña la pantalla de Metas. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun GoalsPlaceholder() {
-    Scaffold(topBar = { TopAppBar(title = { Text("Metas") }) }) { padding ->
-        Box(Modifier.padding(padding).padding(24.dp)) {
-            Text(
-                "Aquí verás tu ahorro, paso a paso. Esta pantalla se diseña en el siguiente paso del rediseño.",
-                style = MaterialTheme.typography.bodyLarge
-            )
-        }
     }
 }

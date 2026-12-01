@@ -1,7 +1,6 @@
 package com.grupo2.currencyv1.ui.history
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -11,13 +10,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -29,17 +24,20 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.grupo2.currencyv1.CurrencyApplication
 import com.grupo2.currencyv1.domain.HistoryView
+import com.grupo2.currencyv1.ui.common.MoneyRow
+import com.grupo2.currencyv1.ui.common.ScreenHeader
+import com.grupo2.currencyv1.ui.common.expenseAmountText
 
 /** Punto de entrada: crea el ViewModel con las dependencias de la app. */
 @Composable
-fun HistoryRoute() {
+fun HistoryRoute(onOpenSettings: () -> Unit) {
     val container = (LocalContext.current.applicationContext as CurrencyApplication).container
     val viewModel: HistoryViewModel = viewModel(
         factory = viewModelFactory {
             initializer { HistoryViewModel(container.historyRepository) }
         }
     )
-    HistoryScreen(viewModel)
+    HistoryScreen(viewModel, onOpenSettings)
 }
 
 private fun HistoryView.label(): String = when (this) {
@@ -49,20 +47,21 @@ private fun HistoryView.label(): String = when (this) {
     HistoryView.ANUAL -> "Anual"
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun HistoryScreen(viewModel: HistoryViewModel) {
+fun HistoryScreen(viewModel: HistoryViewModel, onOpenSettings: () -> Unit) {
     val state by viewModel.uiState.collectAsState()
 
-    Scaffold(topBar = { TopAppBar(title = { Text("Historial") }) }) { padding ->
-        Column(
-            modifier = Modifier
-                .padding(padding)
-                .fillMaxSize()
-        ) {
-            // Botones superiores: Hoy, Semanal, Mensual, Anual (RN-01).
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(bottom = 32.dp)
+    ) {
+        item { ScreenHeader("Historial", "Revisa tus gastos por periodo", onOpenSettings) }
+
+        // Botones superiores: Hoy, Semanal, Mensual, Anual (RN-01).
+        item {
             FlowRow(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 HistoryView.values().forEach { view ->
@@ -73,53 +72,44 @@ fun HistoryScreen(viewModel: HistoryViewModel) {
                     )
                 }
             }
+        }
 
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                if (state.loaded) {
-                    item {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text(state.rangeText, style = MaterialTheme.typography.labelLarge)
-                            if (state.items.isNotEmpty()) {
-                                Text("Total: B/. ${state.total}", style = MaterialTheme.typography.labelLarge)
-                            }
-                        }
-                    }
-
-                    if (state.items.isEmpty()) {
-                        item {
-                            // Excepción 4e del caso de uso, o aviso de que aún no hay gastos (precondición).
-                            Text(
-                                if (state.hasAnyExpense) {
-                                    "Sin registros en este periodo"
-                                } else {
-                                    "Aún no has registrado gastos. Registra uno en la pestaña Gastos."
-                                },
-                                style = MaterialTheme.typography.bodyLarge
-                            )
-                        }
-                    }
-
-                    items(state.items, key = { it.id }) { item ->
-                        Card(modifier = Modifier.fillMaxWidth()) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(16.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Column {
-                                    Text(item.categoryName, style = MaterialTheme.typography.titleMedium)
-                                    Text(item.detail, style = MaterialTheme.typography.bodySmall)
-                                }
-                                Text("B/. ${item.amount}", style = MaterialTheme.typography.titleMedium)
-                            }
-                        }
+        if (state.loaded) {
+            item {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 12.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        state.rangeText,
+                        style = MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (state.items.isNotEmpty()) {
+                        Text("Total: B/. ${state.total}", style = MaterialTheme.typography.labelLarge)
                     }
                 }
+            }
+
+            if (state.items.isEmpty()) {
+                item {
+                    // Excepción 4e del caso de uso, o aviso de que aún no hay gastos (precondición).
+                    Text(
+                        if (state.hasAnyExpense) {
+                            "Sin registros en este periodo"
+                        } else {
+                            "Aún no has registrado gastos. Toca el + para agregar el primero."
+                        },
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
+                    )
+                }
+            }
+
+            items(state.items, key = { it.id }) {
+                MoneyRow(it.categoryName, it.detail, expenseAmountText(it.amount))
             }
         }
     }

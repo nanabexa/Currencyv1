@@ -1,0 +1,17 @@
+appId: com.grupo2.currencyv1
+name: "EXPLORAR | recorrido inicial"
+---
+- runFlow: precondicion_salario_y_fijo.yaml
+- takeScreenshot: explorar-1-paso2
+- scrollUntilVisible:
+    element: "Continuar"
+- tapOn: "Continuar"
+- takeScreenshot: explorar-2-paso3
+- tapOn:
+    text: "Omitir por ahora"
+    optional: true
+- takeScreenshot: explorar-3-paso4
+- tapOn:
+    text: "Omitir por ahora"
+    optional: true
+- takeScreenshot: explorar-4-principal

@@ -6,11 +6,13 @@ import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -20,38 +22,76 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
+import com.grupo2.currencyv1.AppContainer
 import com.grupo2.currencyv1.CurrencyApplication
+import com.grupo2.currencyv1.data.SETUP_DONE
 import com.grupo2.currencyv1.ui.goals.GoalsRoute
 import com.grupo2.currencyv1.ui.history.HistoryRoute
 import com.grupo2.currencyv1.ui.plan.PlanRoute
-import com.grupo2.currencyv1.ui.today.TodayRoute
 import com.grupo2.currencyv1.ui.quick.QuickExpenseSheet
 import com.grupo2.currencyv1.ui.settings.SettingsHost
 import com.grupo2.currencyv1.ui.settings.SettingsPage
+import com.grupo2.currencyv1.ui.setup.SetupRoute
+import com.grupo2.currencyv1.ui.today.TodayRoute
 
 /**
- * Raíz de la app.
+ * Raíz de la app. Decide si mostrar la configuración inicial (bienvenida y cuatro pasos) o la app
+ * principal. Quien ya tenía datos antes de existir la configuración inicial entra directo a la app.
+ */
+@Composable
+fun AppRoot() {
+    val container = (LocalContext.current.applicationContext as CurrencyApplication).container
+
+    // Hasta saber si el usuario ya tiene datos, se muestra solo el fondo (evita un parpadeo de la bienvenida).
+    var checked by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        container.markExistingUserAsSetUp()
+        checked = true
+    }
+    val setupStep by container.setupStore.step.collectAsState()
+
+    when {
+        !checked -> Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+        setupStep < SETUP_DONE -> SetupRoute()
+        else -> MainApp(container)
+    }
+
+    // Aviso dentro de la app cuando no se pudo mostrar la notificación del sistema.
+    val inAppAlert by container.alertEngine.inAppAlert.collectAsState()
+    inAppAlert?.let { message ->
+        AlertDialog(
+            onDismissRequest = container.alertEngine::dismissInAppAlert,
+            title = { Text("Aviso de tu presupuesto") },
+            text = { Text(message) },
+            confirmButton = {
+                TextButton(onClick = container.alertEngine::dismissInAppAlert) { Text("Entendido") }
+            }
+        )
+    }
+}
+
+/**
+ * La app principal.
  * - Cuatro pestañas (Hoy, Plan, Metas, Historial) con el "+" al centro para registrar un gasto variable.
  * - Ajustes (ícono de arriba a la derecha): ingresos, gastos y presupuesto.
  * Se navega con estados simples, sin librería de navegación.
  */
 @Composable
-fun AppRoot() {
+private fun MainApp(container: AppContainer) {
     var tab by rememberSaveable { mutableIntStateOf(TAB_HOME) }
     // null = fuera de Ajustes; si no, el nombre de la página de Ajustes abierta.
     var settings by rememberSaveable { mutableStateOf<String?>(null) }
     var showQuickExpense by rememberSaveable { mutableStateOf(false) }
-
     val context = LocalContext.current
-    val container = (context.applicationContext as CurrencyApplication).container
 
-    // Desde Android 13 las notificaciones necesitan el permiso del usuario. Si lo niega, los avisos
-    // se muestran dentro de la app (CU-07, flujo alterno 6a).
+    // Desde Android 13 las notificaciones necesitan el permiso del usuario. Se pide al terminar la
+    // configuración inicial. Si lo niega, los avisos se muestran dentro de la app (CU-07, flujo 6a).
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     LaunchedEffect(Unit) {
         val needsPermission = Build.VERSION.SDK_INT >= 33 &&
@@ -77,7 +117,7 @@ fun AppRoot() {
             onBack = { settings = if (currentSettings == SettingsPage.MENU) null else SettingsPage.MENU.name }
         )
     } else {
-        // Cada pantalla trae su propia barra superior, que ya maneja el espacio de la barra de estado.
+        // Cada pantalla trae su propio encabezado, que ya maneja el espacio de la barra de estado.
         Scaffold(
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             bottomBar = {
@@ -117,19 +157,6 @@ fun AppRoot() {
             onConfigureBudget = {
                 showQuickExpense = false
                 settings = SettingsPage.BUDGET.name
-            }
-        )
-    }
-
-    // Aviso dentro de la app cuando no se pudo mostrar la notificación del sistema.
-    val inAppAlert by container.alertEngine.inAppAlert.collectAsState()
-    inAppAlert?.let { message ->
-        AlertDialog(
-            onDismissRequest = container.alertEngine::dismissInAppAlert,
-            title = { Text("Aviso de tu presupuesto") },
-            text = { Text(message) },
-            confirmButton = {
-                TextButton(onClick = container.alertEngine::dismissInAppAlert) { Text("Entendido") }
             }
         )
     }

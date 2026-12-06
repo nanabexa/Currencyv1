@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Primer plano del ícono: una moneda roja con una "C" crema. Cabe en la zona segura de 66 dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#F31E0E"
+        android:pathData="M54,54m-28,0a28,28 0,1 1,56 0a28,28 0,1 1,-56 0" />
+    <path
+        android:strokeColor="#F7EBDD"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:pathData="M63.9,44.1A14,14 0,1 0,63.9,63.9" />
+</vector>

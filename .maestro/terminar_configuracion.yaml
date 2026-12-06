@@ -1,0 +1,12 @@
+appId: com.grupo2.currencyv1
+---
+# Omite los pasos 2, 3 y 4 del flujo inicial para llegar a la pantalla principal
+- tapOn:
+    text: "Omitir por ahora"
+    optional: true
+- tapOn:
+    text: "Omitir por ahora"
+    optional: true
+- tapOn:
+    text: "Omitir por ahora"
+    optional: true

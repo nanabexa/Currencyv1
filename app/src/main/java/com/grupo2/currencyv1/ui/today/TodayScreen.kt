@@ -29,6 +29,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -139,6 +141,7 @@ private fun HeroCard(state: TodayUiState) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
+            .semantics(mergeDescendants = true) {}
             .padding(horizontal = 24.dp, vertical = 20.dp),
         shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.cardColors(containerColor = scheme.primary, contentColor = scheme.onPrimary)
@@ -155,7 +158,7 @@ private fun HeroCard(state: TodayUiState) {
                     state.overspent -> "Te pasaste del presupuesto de este periodo."
                     state.perDay != null ->
                         "hasta tu próximo pago el ${state.nextPayText}. Unos B/. ${state.perDay} por día " +
-                            "durante ${state.daysLeft} ${if (state.daysLeft == 1) "día" else "días"}."
+                                "durante ${state.daysLeft} ${if (state.daysLeft == 1) "día" else "días"}."
                     else -> "hasta tu próximo pago el ${state.nextPayText}."
                 }
                 Text(detail, style = MaterialTheme.typography.bodyMedium, color = soft)
@@ -182,7 +185,12 @@ private fun HeroCard(state: TodayUiState) {
 @Composable
 private fun PeriodBar(fraction: Float) {
     val scheme = MaterialTheme.colorScheme
-    BoxWithConstraints(Modifier.fillMaxWidth().height(16.dp)) {
+    BoxWithConstraints(
+        Modifier
+            .fillMaxWidth()
+            .height(16.dp)
+            .semantics { contentDescription = "Avance del periodo: ${(fraction.coerceIn(0f, 1f) * 100).toInt()} por ciento" }
+    ) {
         Box(Modifier.align(Alignment.CenterStart)) {
             RoundedBar(fraction, fill = scheme.onPrimary, track = scheme.onPrimary.copy(alpha = 0.25f), height = 6.dp)
         }

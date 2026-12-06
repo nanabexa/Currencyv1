@@ -13,6 +13,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.grupo2.currencyv1.MainActivity
+import com.grupo2.currencyv1.R
 import com.grupo2.currencyv1.domain.NotificationType
 
 /** Notificaciones locales de Android. No usa internet (RNF-05). */
@@ -30,8 +31,8 @@ class AndroidNotifier(private val context: Context) : Notifier {
     /** Desde Android 13 hace falta el permiso POST_NOTIFICATIONS, y el usuario puede desactivar el canal. */
     private fun canNotify(): Boolean {
         val permissionGranted = Build.VERSION.SDK_INT < 33 ||
-            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
-            PackageManager.PERMISSION_GRANTED
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+                PackageManager.PERMISSION_GRANTED
         return permissionGranted && NotificationManagerCompat.from(context).areNotificationsEnabled()
     }
 
@@ -48,7 +49,8 @@ class AndroidNotifier(private val context: Context) : Notifier {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setColor(0xFFF31E0E.toInt())
             .setContentTitle(title)
             .setContentText(message)
             .setStyle(NotificationCompat.BigTextStyle().bigText(message))

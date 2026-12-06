@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -49,7 +50,11 @@ fun ScreenHeader(title: String, subtitle: String, onOpenSettings: () -> Unit) {
         verticalAlignment = Alignment.Top
     ) {
         Column(Modifier.weight(1f).padding(end = 12.dp)) {
-            Text(title, style = MaterialTheme.typography.headlineMedium)
+            Text(
+                title,
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.semantics { heading() }
+            )
             Text(
                 subtitle,
                 style = MaterialTheme.typography.bodyMedium,
@@ -62,7 +67,7 @@ fun ScreenHeader(title: String, subtitle: String, onOpenSettings: () -> Unit) {
             shape = CircleShape,
             color = MaterialTheme.colorScheme.surfaceVariant,
             modifier = Modifier
-                .size(44.dp)
+                .size(48.dp)
                 .semantics { contentDescription = "Ajustes" }
         ) {
             Box(contentAlignment = Alignment.Center) {

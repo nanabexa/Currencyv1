@@ -10,12 +10,17 @@ import com.grupo2.currencyv1.data.BudgetRepository
 import com.grupo2.currencyv1.data.ExpenseRepository
 import com.grupo2.currencyv1.data.HistoryRepository
 import com.grupo2.currencyv1.data.IncomeRepository
+import com.grupo2.currencyv1.data.SETUP_DONE
+import com.grupo2.currencyv1.data.SETUP_WELCOME
+import com.grupo2.currencyv1.data.SetupStore
+import com.grupo2.currencyv1.data.SharedPrefsSetupStore
 import com.grupo2.currencyv1.notifications.AlertEngine
 import com.grupo2.currencyv1.notifications.AndroidNotifier
 import com.grupo2.currencyv1.notifications.Notifier
 import com.grupo2.currencyv1.work.PeriodicChecksWorker
 import kotlinx.coroutines.flow.first
 import java.time.Clock
+import java.time.LocalDate
 import java.util.concurrent.TimeUnit
 
 /**
@@ -61,6 +66,21 @@ class AppContainer(context: Context) {
         categoriaDao = database.categoriaDao(),
         notifier = notifier
     )
+
+    /** Paso de la configuración inicial en el que va el usuario. */
+    val setupStore: SetupStore = SharedPrefsSetupStore(context.applicationContext)
+
+    /**
+     * Quien ya tenía un salario antes de existir la configuración inicial (y nunca la empezó) entra
+     * directo a la app: no tiene sentido pedirle de nuevo sus datos.
+     */
+    suspend fun markExistingUserAsSetUp() {
+        if (setupStore.step.value == SETUP_WELCOME &&
+            database.ingresoDao().getSalariosVigentes(LocalDate.now(clock)).isNotEmpty()
+        ) {
+            setupStore.setStep(SETUP_DONE)
+        }
+    }
 
     /**
      * Descuentos de gastos fijos que ya llegaron (con su aviso) y cierre de periodos terminados.

@@ -1,0 +1,21 @@
+appId: com.grupo2.currencyv1
+name: "CP-16 | Editar monto de salario"
+tags:
+  - CU-09
+  - exitoso
+---
+- runFlow: precondicion_presupuesto.yaml
+- tapOn: "Salario"
+- tapOn: "Editar"
+- tapOn: "Monto"
+- eraseText: 10
+- inputText: "1000.00"
+- hideKeyboard
+- tapOn: "Confirmar"
+# Vigencia: se deja la fecha por defecto (hoy) y se conserva el ahorro
+- tapOn: "Conservar ahorro"
+- tapOn: "Confirmar"
+- assertVisible: ".*1000.00.*"
+- assertVisible: ".*200.00.*"
+- assertVisible: ".*500.00.*"
+- takeScreenshot: evidencias/CP-16

@@ -1,0 +1,12 @@
+appId: com.grupo2.currencyv1
+name: "CP-06 | Bloquear gasto variable sin presupuesto"
+tags:
+  - CU-02
+  - fallido
+---
+- runFlow: precondicion_salario.yaml
+- tapOn: "Registrar gasto"
+- tapOn: "Variable"
+# AJUSTAR: texto real de la invitación a configurar el presupuesto
+- assertVisible: ".*[Cc]onfigurar presupuesto.*"
+- takeScreenshot: evidencias/CP-06

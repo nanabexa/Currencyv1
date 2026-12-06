@@ -1,0 +1,17 @@
+appId: com.grupo2.currencyv1
+name: "CP-03 | Rechazar días de acreditación iguales"
+tags:
+  - CU-01
+  - fallido
+---
+- runFlow: abrir_limpio.yaml
+- runFlow:
+    file: registrar_salario_quincenal.yaml
+    env:
+      NOMBRE: "Salario"
+      MONTO: "440.00"
+      DIA1: "15"
+      DIA2: "15"
+# AJUSTAR: texto real del mensaje de error
+- assertVisible: "Paso 1 de 4"
+- takeScreenshot: evidencias/CP-03

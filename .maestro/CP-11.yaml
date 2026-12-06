@@ -1,0 +1,15 @@
+appId: com.grupo2.currencyv1
+name: "CP-11 | Rechazar límite mayor al presupuesto total"
+tags:
+  - CU-07
+  - fallido
+---
+- runFlow: precondicion_presupuesto.yaml
+- tapOn: "Configurar límite"
+- tapOn: "Límite"
+- inputText: "500.00"
+- hideKeyboard
+- tapOn: "Confirmar"
+# AJUSTAR: texto real del mensaje de error
+- assertVisible: ".*límite.*presupuesto.*"
+- takeScreenshot: evidencias/CP-11

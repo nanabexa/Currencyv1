@@ -1,0 +1,15 @@
+appId: com.grupo2.currencyv1
+name: "CP-12 | Rechazar límite igual a cero"
+tags:
+  - CU-07
+  - fallido
+---
+- runFlow: precondicion_presupuesto.yaml
+- tapOn: "Configurar límite"
+- tapOn: "Límite"
+- inputText: "0"
+- hideKeyboard
+- tapOn: "Confirmar"
+# AJUSTAR: texto real del mensaje de error
+- assertVisible: ".*límite.*válido.*"
+- takeScreenshot: evidencias/CP-12

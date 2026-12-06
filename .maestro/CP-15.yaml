@@ -1,0 +1,23 @@
+appId: com.grupo2.currencyv1
+name: "CP-15 | Rechazar monto con más de 2 decimales al editar gasto"
+tags:
+  - CU-08
+  - fallido
+---
+- runFlow: precondicion_presupuesto.yaml
+- runFlow:
+    file: registrar_gasto_variable.yaml
+    env:
+      CATEGORIA: "Alimentación"
+      MONTO: "5.00"
+- tapOn: "Alimentación"
+- tapOn: "Editar"
+- tapOn: "Monto"
+- eraseText: 10
+
+- inputText: "10.001"
+- hideKeyboard
+- tapOn: "Confirmar"
+# AJUSTAR: texto real del mensaje de error
+- assertVisible: ".*decimales.*"
+- takeScreenshot: evidencias/CP-15

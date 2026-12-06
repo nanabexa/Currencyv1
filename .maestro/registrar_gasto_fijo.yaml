@@ -1,0 +1,20 @@
+appId: com.grupo2.currencyv1
+---
+# Variables: CATEGORIA, MONTO, FRECUENCIA, DIA
+# Se usa desde el Paso 2 de 4 (¿Qué pagas siempre?)
+- tapOn: ${CATEGORIA}
+- tapOn: "Monto.*"
+- eraseText: 50
+- inputText: ${MONTO}
+- hideKeyboard
+- tapOn: ${FRECUENCIA}
+# AJUSTAR: nombre real del campo del día de descuento
+- scrollUntilVisible:
+    element: "Día.*"
+- tapOn: "Día.*"
+- eraseText: 5
+- inputText: ${DIA}
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Agregar gasto fijo"
+- tapOn: "Agregar gasto fijo"

@@ -1,0 +1,27 @@
+appId: com.grupo2.currencyv1
+name: "CP-10 | Notificar presupuesto bajo al alcanzar el límite"
+tags:
+  - CU-07
+  - exitoso
+---
+- runFlow: precondicion_presupuesto.yaml
+- tapOn: "Configurar límite"
+- tapOn: "Límite"
+- inputText: "5.00"
+- hideKeyboard
+- tapOn: "Confirmar"
+- runFlow:
+    file: registrar_gasto_variable.yaml
+    env:
+      CATEGORIA: "Alimentación"
+      MONTO: "399.00"
+# Abrir la barra de notificaciones deslizando desde arriba
+- swipe:
+    start: 50%, 0%
+    end: 50%, 70%
+- swipe:
+    start: 50%, 0%
+    end: 50%, 70%
+# AJUSTAR: texto real de la notificación
+- assertVisible: ".*[Pp]resupuesto bajo.*"
+- takeScreenshot: evidencias/CP-10

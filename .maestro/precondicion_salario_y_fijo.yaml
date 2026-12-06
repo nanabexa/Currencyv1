@@ -1,0 +1,12 @@
+appId: com.grupo2.currencyv1
+---
+# Salario 880.00 mensual + gasto fijo Vivienda 300.00 mensual día 15 (sin presupuesto)
+- runFlow:
+    file: precondicion_salario.yaml
+- runFlow:
+    file: registrar_gasto_fijo.yaml
+    env:
+      CATEGORIA: "Vivienda"
+      MONTO: "300.00"
+      FRECUENCIA: "Mensual"
+      DIA: "15"

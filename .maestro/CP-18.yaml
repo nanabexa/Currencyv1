@@ -1,0 +1,20 @@
+appId: com.grupo2.currencyv1
+name: "CP-18 | Rechazar monto negativo al editar salario"
+tags:
+  - CU-09
+  - fallido
+---
+- runFlow: subflows/precondicion_salario.yaml
+- runFlow: subflows/terminar_configuracion.yaml
+# AJUSTAR: ícono de Ajustes (arriba a la derecha) y cómo se llega a editar el salario
+- tapOn: "Ajustes"
+- tapOn: "Salario"
+- tapOn: "Editar"
+- tapOn: "Monto.*"
+- eraseText: 50
+- inputText: "-100"
+- hideKeyboard
+- tapOn: "Guardar"
+# AJUSTAR: texto real del mensaje de error
+- assertVisible: ".*monto.*válido.*"
+- takeScreenshot: evidencias/CP-18

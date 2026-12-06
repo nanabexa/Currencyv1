@@ -1,0 +1,17 @@
+appId: com.grupo2.currencyv1
+name: "CP-02 | Rechazar monto no numérico en ingreso"
+tags:
+  - CU-01
+  - fallido
+---
+- runFlow: abrir_limpio.yaml
+- runFlow:
+    file: registrar_salario_quincenal.yaml
+    env:
+      NOMBRE: "Salario"
+      MONTO: "abc"
+      DIA1: "15"
+      DIA2: "30"
+# AJUSTAR: texto real del mensaje de error
+- assertVisible: "Paso 1 de 4"
+- takeScreenshot: evidencias/CP-02

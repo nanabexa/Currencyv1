@@ -1,0 +1,10 @@
+appId: com.grupo2.currencyv1
+---
+# Salario 880.00 + fijo 300.00 + ahorro 20 %  (variables = 404.00)
+- runFlow:
+    file: precondicion_salario_y_fijo.yaml
+- tapOn: "Configurar presupuesto"
+- tapOn: "Ahorro"
+- inputText: "20"
+- hideKeyboard
+- tapOn: "Confirmar"

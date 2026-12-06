@@ -1,0 +1,16 @@
+appId: com.grupo2.currencyv1
+name: "CP-01 | Registrar salario quincenal"
+tags:
+  - CU-01
+  - exitoso
+---
+- runFlow: abrir_limpio.yaml
+- runFlow:
+    file: registrar_salario_quincenal.yaml
+    env:
+      NOMBRE: "Salario"
+      MONTO: "440.00"
+      DIA1: "15"
+      DIA2: "30"
+- assertVisible: "Paso 2 de 4"
+- takeScreenshot: evidencias/CP-01

@@ -1,0 +1,20 @@
+appId: com.grupo2.currencyv1
+name: "CP-07 | Configurar presupuesto con ahorro de 20 %"
+tags:
+  - CU-04
+  - exitoso
+---
+- runFlow: precondicion_salario_y_fijo.yaml
+- tapOn: "Configurar presupuesto"
+- tapOn: "Ahorro"
+- inputText: "20"
+- hideKeyboard
+# Cálculo en tiempo real
+- assertVisible: ".*176.00.*"
+- assertVisible: ".*404.00.*"
+- assertVisible: ".*34.09.*"
+- assertVisible: ".*45.91.*"
+- tapOn: "Confirmar"
+# Presupuesto guardado y mostrado
+- assertVisible: ".*404.00.*"
+- takeScreenshot: evidencias/CP-07

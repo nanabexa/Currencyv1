@@ -1,0 +1,10 @@
+appId: com.grupo2.currencyv1
+---
+# Variables: CATEGORIA, MONTO
+- tapOn: "Registrar gasto"
+- tapOn: "Variable"
+- tapOn: ${CATEGORIA}
+- tapOn: "Monto"
+- inputText: ${MONTO}
+- hideKeyboard
+- tapOn: "Confirmar"

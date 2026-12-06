@@ -1,0 +1,18 @@
+appId: com.grupo2.currencyv1
+name: "CP-05 | Rechazar gasto fijo que excede el salario"
+tags:
+  - CU-02
+  - fallido
+---
+- runFlow: precondicion_salario.yaml
+- runFlow:
+    file: registrar_gasto_fijo.yaml
+    env:
+      CATEGORIA: "Vivienda"
+      MONTO: "900.00"
+      FRECUENCIA: "Mensual"
+      DIA: "15"
+# AJUSTAR: texto real; debe mostrar el máximo permitido (880.00)
+- assertVisible: ".*máximo.*"
+- assertVisible: "Confirmar"
+- takeScreenshot: evidencias/CP-05

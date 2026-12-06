@@ -1,0 +1,23 @@
+appId: com.grupo2.currencyv1
+---
+# Variables: NOMBRE, MONTO, DIA
+- tapOn: "Nombre"
+- eraseText: 50
+- inputText: ${NOMBRE}
+- tapOn: "Monto.*"
+- eraseText: 50
+- inputText: ${MONTO}
+- hideKeyboard
+- scrollUntilVisible:
+      element: "Mensual"
+- tapOn: "Mensual"
+# AJUSTAR: confirmar el nombre real del campo cuando se elige Mensual
+- scrollUntilVisible:
+      element: "Día de acreditación.*"
+- tapOn: "Día de acreditación.*"
+- eraseText: 5
+- inputText: ${DIA}
+- hideKeyboard
+- scrollUntilVisible:
+      element: "Continuar"
+- tapOn: "Continuar"

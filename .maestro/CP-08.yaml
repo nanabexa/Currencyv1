@@ -1,0 +1,15 @@
+appId: com.grupo2.currencyv1
+name: "CP-08 | Rechazar ahorro mayor al máximo permitido"
+tags:
+  - CU-04
+  - fallido
+---
+- runFlow: precondicion_salario_y_fijo.yaml
+- tapOn: "Configurar presupuesto"
+- tapOn: "Ahorro"
+- inputText: "70"
+- hideKeyboard
+- tapOn: "Confirmar"
+# Debe mostrar el máximo permitido
+- assertVisible: ".*65.91.*"
+- takeScreenshot: evidencias/CP-08

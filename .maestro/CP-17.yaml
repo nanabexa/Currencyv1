@@ -1,0 +1,13 @@
+appId: com.grupo2.currencyv1
+name: "CP-17 | Impedir eliminar el único salario"
+tags:
+  - CU-09
+  - fallido
+---
+- runFlow: precondicion_salario.yaml
+- tapOn: "Salario"
+- tapOn: "Eliminar"
+# AJUSTAR: texto real del mensaje
+- assertVisible: ".*único.*"
+- assertVisible: ".*880.00.*"
+- takeScreenshot: evidencias/CP-17

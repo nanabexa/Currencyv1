@@ -1,0 +1,11 @@
+appId: com.grupo2.currencyv1
+---
+# Salario único de B/. 880.00 mensual, día 30
+- runFlow:
+    file: abrir_limpio.yaml
+- runFlow:
+    file: registrar_salario_mensual.yaml
+    env:
+      NOMBRE: "Salario"
+      MONTO: "880.00"
+      DIA: "30"

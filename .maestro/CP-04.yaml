@@ -1,0 +1,18 @@
+appId: com.grupo2.currencyv1
+name: "CP-04 | Registrar gasto fijo mensual"
+tags:
+  - CU-02
+  - exitoso
+---
+- runFlow: precondicion_salario.yaml
+- runFlow:
+    file: registrar_gasto_fijo.yaml
+    env:
+      CATEGORIA: "Vivienda"
+      MONTO: "300.00"
+      FRECUENCIA: "Mensual"
+      DIA: "15"
+- assertVisible: "Vivienda"
+- assertVisible: ".*300.00.*"
+- assertVisible: "Mensual"
+- takeScreenshot: evidencias/CP-04

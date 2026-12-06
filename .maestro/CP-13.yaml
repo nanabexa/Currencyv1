@@ -1,0 +1,24 @@
+appId: com.grupo2.currencyv1
+name: "CP-13 | Editar monto de gasto variable"
+tags:
+  - CU-08
+  - exitoso
+---
+- runFlow: precondicion_presupuesto.yaml
+- runFlow:
+    file: registrar_gasto_variable.yaml
+    env:
+      CATEGORIA: "Alimentación"
+      MONTO: "5.00"
+- tapOn: "Alimentación"
+- tapOn: "Editar"
+- tapOn: "Monto"
+- eraseText: 10
+
+- inputText: "7.50"
+- hideKeyboard
+- tapOn: "Confirmar"
+- assertVisible: ".*7.50.*"
+# Disponible: 404.00 - 7.50
+- assertVisible: ".*396.50.*"
+- takeScreenshot: evidencias/CP-13

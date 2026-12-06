@@ -1,0 +1,12 @@
+appId: com.grupo2.currencyv1
+---
+- launchApp:
+    clearState: true
+    stopApp: true
+    permissions:
+      all: allow
+- extendedWaitUntil:
+    visible: "Hoy también vas a ahorrar, ¿verdad?"
+    timeout: 10000
+# AJUSTAR: texto real del botón de la bienvenida
+- tapOn: "Comenzar"

@@ -1,0 +1,15 @@
+appId: com.grupo2.currencyv1
+name: "CP-09 | Rechazar ahorro negativo"
+tags:
+  - CU-04
+  - fallido
+---
+- runFlow: precondicion_salario_y_fijo.yaml
+- tapOn: "Configurar presupuesto"
+- tapOn: "Ahorro"
+- inputText: "-5"
+- hideKeyboard
+- tapOn: "Confirmar"
+# AJUSTAR: texto real del mensaje de error
+- assertVisible: ".*ahorro.*válido.*"
+- takeScreenshot: evidencias/CP-09

@@ -1,0 +1,7 @@
+appId: com.grupo2.currencyv1
+---
+# Desde el Paso 2 de 4 (solo con salario): omite gastos fijos y ahorro y llega a la pantalla Hoy
+- tapOn: "Omitir por ahora"
+- tapOn: "Omitir por ahora"
+- tapOn: "Terminar"
+- waitForAnimationToEnd

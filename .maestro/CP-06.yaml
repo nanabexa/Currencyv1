@@ -5,8 +5,12 @@ tags:
   - fallido
 ---
 - runFlow: precondicion_salario.yaml
-- tapOn: "Registrar gasto"
-- tapOn: "Variable"
-# AJUSTAR: texto real de la invitación a configurar el presupuesto
-- assertVisible: ".*[Cc]onfigurar presupuesto.*"
-- takeScreenshot: evidencias/CP-06
+# Se omiten el Paso 2 (gastos fijos) y el Paso 3 (ahorro): queda sin presupuesto
+- tapOn: "Omitir por ahora"
+- assertVisible: "Paso 3 de 4"
+- tapOn: "Omitir por ahora"
+- assertVisible: "Paso 4 de 4"
+# Los gastos variables están desactivados y se invita a configurar el ahorro
+- assertVisible: ".*gastos variables se activan.*"
+- assertVisible: "Configurar ahorro"
+- takeScreenshot: CP-06

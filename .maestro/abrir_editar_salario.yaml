@@ -1,0 +1,15 @@
+appId: com.grupo2.currencyv1
+---
+# Desde Ajustes > Ingresos: toca la fila de la fuente de salario y espera el diálogo "Editar salario".
+# Se toca el texto de periodo ("Mensual · día 30" o "Quincenal · días 15 y 30") que está debajo de
+# "Fuentes de salario", así no depende del nombre (que el teclado de la nube duplica) ni de la tarjeta de arriba.
+- retry:
+    maxRetries: 2
+    commands:
+      - tapOn:
+          text: "(Mensual|Quincenal).*"
+          below: "Fuentes de salario"
+      - waitForAnimationToEnd
+      - extendedWaitUntil:
+          visible: "Editar salario"
+          timeout: 6000

@@ -1,12 +1,5 @@
 appId: com.grupo2.currencyv1
 ---
-# Omite los pasos 2, 3 y 4 del flujo inicial para llegar a la pantalla principal
-- tapOn:
-    text: "Omitir por ahora"
-    optional: true
-- tapOn:
-    text: "Omitir por ahora"
-    optional: true
-- tapOn:
-    text: "Omitir por ahora"
-    optional: true
+# Desde el Paso 4 de 4: termina la configuración inicial y llega a la pantalla Hoy
+- tapOn: "Terminar"
+- waitForAnimationToEnd

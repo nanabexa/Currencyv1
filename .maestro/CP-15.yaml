@@ -4,20 +4,22 @@ tags:
   - CU-08
   - fallido
 ---
-- runFlow: precondicion_presupuesto.yaml
+- runFlow:
+    file: precondicion_presupuesto.yaml
+- runFlow: terminar_configuracion.yaml
 - runFlow:
     file: registrar_gasto_variable.yaml
     env:
       CATEGORIA: "Alimentación"
       MONTO: "5.00"
+# Abrir el gasto desde la lista de Gastos
 - tapOn: "Alimentación"
-- tapOn: "Editar"
-- tapOn: "Monto"
+- assertVisible: "Editar gasto"
+- tapOn: "Monto.*"
 - eraseText: 10
 
 - inputText: "10.001"
 - hideKeyboard
-- tapOn: "Confirmar"
-# AJUSTAR: texto real del mensaje de error
-- assertVisible: ".*decimales.*"
-- takeScreenshot: evidencias/CP-15
+- tapOn: "Guardar cambios"
+- assertVisible: "Editar gasto"
+- takeScreenshot: CP-15

@@ -4,24 +4,34 @@ tags:
   - CU-07
   - exitoso
 ---
-- runFlow: precondicion_presupuesto.yaml
-- tapOn: "Configurar límite"
-- tapOn: "Límite"
+- runFlow:
+    file: precondicion_presupuesto.yaml
+- runFlow: terminar_configuracion.yaml
+- runFlow: ir_a_ajustes.yaml
+- tapOn: "Presupuesto y límite"
+- scrollUntilVisible:
+    element: "Guardar límite"
+- tapOn: "Límite \\(B.*"
+
 - inputText: "5.00"
 - hideKeyboard
-- tapOn: "Confirmar"
+- tapOn: "Guardar límite"
+- back
 - runFlow:
     file: registrar_gasto_variable.yaml
     env:
       CATEGORIA: "Alimentación"
       MONTO: "399.00"
-# Abrir la barra de notificaciones deslizando desde arriba
+# Disponible = 404.00 - 399.00 = 5.00, igual al límite
+- back
+- tapOn: "Presupuesto y límite"
+- assertVisible: ".*Disponible ahora: B/. 5.00.*"
+# Debe haber llegado la notificación: se abre la barra con UN solo deslizamiento
+# (un segundo deslizamiento expande los ajustes rápidos y tapa la notificación)
 - swipe:
     start: 50%, 0%
     end: 50%, 70%
-- swipe:
-    start: 50%, 0%
-    end: 50%, 70%
-# AJUSTAR: texto real de la notificación
-- assertVisible: ".*[Pp]resupuesto bajo.*"
-- takeScreenshot: evidencias/CP-10
+- waitForAnimationToEnd
+- assertVisible: "Presupuesto bajo"
+- assertVisible: ".*límite de B/. 5.00.*"
+- takeScreenshot: CP-10

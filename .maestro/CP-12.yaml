@@ -4,12 +4,17 @@ tags:
   - CU-07
   - fallido
 ---
-- runFlow: precondicion_presupuesto.yaml
-- tapOn: "Configurar límite"
-- tapOn: "Límite"
+- runFlow:
+    file: precondicion_presupuesto.yaml
+- runFlow: terminar_configuracion.yaml
+- runFlow: ir_a_ajustes.yaml
+- tapOn: "Presupuesto y límite"
+- scrollUntilVisible:
+    element: "Guardar límite"
+- tapOn: "Límite \\(B.*"
+
 - inputText: "0"
 - hideKeyboard
-- tapOn: "Confirmar"
-# AJUSTAR: texto real del mensaje de error
-- assertVisible: ".*límite.*válido.*"
-- takeScreenshot: evidencias/CP-12
+- tapOn: "Guardar límite"
+- assertVisible: "Aún no tienes un límite configurado"
+- takeScreenshot: CP-12

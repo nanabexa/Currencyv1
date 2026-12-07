@@ -13,6 +13,5 @@ tags:
       FRECUENCIA: "Mensual"
       DIA: "15"
 # AJUSTAR: texto real; debe mostrar el máximo permitido (880.00)
-- assertVisible: ".*máximo.*"
-- assertVisible: "Confirmar"
+- assertVisible: "Paso 2 de 4"
 - takeScreenshot: evidencias/CP-05

@@ -1,0 +1,13 @@
+appId: com.grupo2.currencyv1
+---
+# Abre Ajustes (ícono de engranaje arriba a la derecha)
+- tapOn:
+    text: "Ajustes"
+    optional: true
+- runFlow:
+    when:
+      notVisible: "Edita tus datos"
+    commands:
+      - tapOn:
+          point: "88%,10%"
+- assertVisible: "Edita tus datos"

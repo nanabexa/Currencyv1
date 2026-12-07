@@ -4,21 +4,27 @@ tags:
   - CU-08
   - exitoso
 ---
-- runFlow: precondicion_presupuesto.yaml
+- runFlow:
+    file: precondicion_presupuesto.yaml
+- runFlow: terminar_configuracion.yaml
 - runFlow:
     file: registrar_gasto_variable.yaml
     env:
       CATEGORIA: "Alimentación"
       MONTO: "5.00"
+# Abrir el gasto desde la lista de Gastos
 - tapOn: "Alimentación"
-- tapOn: "Editar"
-- tapOn: "Monto"
+- assertVisible: "Editar gasto"
+- tapOn: "Monto.*"
 - eraseText: 10
 
 - inputText: "7.50"
 - hideKeyboard
-- tapOn: "Confirmar"
+- tapOn: "Guardar cambios"
+- waitForAnimationToEnd
 - assertVisible: ".*7.50.*"
-# Disponible: 404.00 - 7.50
-- assertVisible: ".*396.50.*"
-- takeScreenshot: evidencias/CP-13
+# Disponible: 404.00 - 7.50 = 396.50 (Ajustes > Presupuesto y límite)
+- back
+- tapOn: "Presupuesto y límite"
+- assertVisible: ".*Disponible ahora: B/. 396.50.*"
+- takeScreenshot: CP-13

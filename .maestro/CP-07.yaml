@@ -4,17 +4,23 @@ tags:
   - CU-04
   - exitoso
 ---
-- runFlow: precondicion_salario_y_fijo.yaml
-- tapOn: "Configurar presupuesto"
-- tapOn: "Ahorro"
+- runFlow:
+    file: precondicion_salario_y_fijo.yaml
+- scrollUntilVisible:
+    element: "Continuar"
+- tapOn: "Continuar"
+- assertVisible: "Paso 3 de 4"
+# Lo que queda después de fijos: 580.00 (65.91 %)
+- assertVisible: ".*580.00.*65.91.*"
+- tapOn: "Porcentaje de ahorro.*"
 - inputText: "20"
 - hideKeyboard
-# Cálculo en tiempo real
+- tapOn: "Guardar y continuar"
+- assertVisible: "Paso 4 de 4"
+- runFlow: terminar_configuracion.yaml
+# Presupuesto guardado: se revisa en Ajustes > Presupuesto y límite
+- runFlow: ir_a_ajustes.yaml
+- tapOn: "Presupuesto y límite"
 - assertVisible: ".*176.00.*"
 - assertVisible: ".*404.00.*"
-- assertVisible: ".*34.09.*"
-- assertVisible: ".*45.91.*"
-- tapOn: "Confirmar"
-# Presupuesto guardado y mostrado
-- assertVisible: ".*404.00.*"
-- takeScreenshot: evidencias/CP-07
+- takeScreenshot: CP-07

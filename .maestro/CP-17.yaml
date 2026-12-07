@@ -5,9 +5,22 @@ tags:
   - fallido
 ---
 - runFlow: precondicion_salario.yaml
-- tapOn: "Salario"
+- runFlow: ir_a_principal_sin_nada.yaml
+- runFlow: ir_a_ajustes.yaml
+- tapOn: "Ingresos"
+- runFlow: abrir_editar_salario.yaml
+
 - tapOn: "Eliminar"
-# AJUSTAR: texto real del mensaje
-- assertVisible: ".*único.*"
+# Si la app pide confirmación, se confirma: aun así el único salario no debe borrarse
+- tapOn:
+    text: "Eliminar"
+    optional: true
+- tapOn:
+    text: "Cancelar"
+    optional: true
+- waitForAnimationToEnd
+# AJUSTAR: texto real del mensaje que impide la eliminación
+# El salario sigue en la lista de Ingresos
+- assertVisible: "Fuentes de salario"
 - assertVisible: ".*880.00.*"
-- takeScreenshot: evidencias/CP-17
+- takeScreenshot: CP-17

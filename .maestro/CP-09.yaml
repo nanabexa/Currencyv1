@@ -4,12 +4,15 @@ tags:
   - CU-04
   - fallido
 ---
-- runFlow: precondicion_salario_y_fijo.yaml
-- tapOn: "Configurar presupuesto"
-- tapOn: "Ahorro"
+- runFlow:
+    file: precondicion_salario_y_fijo.yaml
+- scrollUntilVisible:
+    element: "Continuar"
+- tapOn: "Continuar"
+- assertVisible: "Paso 3 de 4"
+- tapOn: "Porcentaje de ahorro.*"
 - inputText: "-5"
 - hideKeyboard
-- tapOn: "Confirmar"
-# AJUSTAR: texto real del mensaje de error
-- assertVisible: ".*ahorro.*válido.*"
-- takeScreenshot: evidencias/CP-09
+- tapOn: "Guardar y continuar"
+- assertVisible: "Paso 3 de 4"
+- takeScreenshot: CP-09

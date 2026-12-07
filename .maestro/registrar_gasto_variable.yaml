@@ -1,10 +1,14 @@
 appId: com.grupo2.currencyv1
 ---
 # Variables: CATEGORIA, MONTO
+# Ajustes > Gastos > Registrar gasto. Termina en la lista de Gastos
+- runFlow: ir_a_ajustes.yaml
+- tapOn: "Gastos"
 - tapOn: "Registrar gasto"
 - tapOn: "Variable"
 - tapOn: ${CATEGORIA}
-- tapOn: "Monto"
+- tapOn: "Monto.*"
 - inputText: ${MONTO}
 - hideKeyboard
-- tapOn: "Confirmar"
+- tapOn: "Guardar"
+- waitForAnimationToEnd

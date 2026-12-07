@@ -4,18 +4,29 @@ tags:
   - CU-09
   - exitoso
 ---
-- runFlow: precondicion_presupuesto.yaml
-- tapOn: "Salario"
-- tapOn: "Editar"
-- tapOn: "Monto"
+- runFlow:
+    file: precondicion_presupuesto.yaml
+- runFlow: terminar_configuracion.yaml
+- runFlow: ir_a_ajustes.yaml
+- tapOn: "Ingresos"
+
+- runFlow: abrir_editar_salario.yaml
+
+- tapOn: "Monto.*"
 - eraseText: 10
 - inputText: "1000.00"
 - hideKeyboard
-- tapOn: "Confirmar"
-# Vigencia: se deja la fecha por defecto (hoy) y se conserva el ahorro
-- tapOn: "Conservar ahorro"
-- tapOn: "Confirmar"
+# Vigencia: se deja la fecha por defecto (hoy) y se conserva el ahorro actual
+- tapOn: "Conservar"
+- scrollUntilVisible:
+    element: "Guardar cambios"
+- tapOn: "Guardar cambios"
+- waitForAnimationToEnd
 - assertVisible: ".*1000.00.*"
+# Con ahorro 20 % y fijos 300.00: ahorro 200.00 y variables 500.00
+# AJUSTAR: si el periodo en curso conserva el salario anterior, aquí seguirá 176.00 / 404.00
+- back
+- tapOn: "Presupuesto y límite"
 - assertVisible: ".*200.00.*"
 - assertVisible: ".*500.00.*"
-- takeScreenshot: evidencias/CP-16
+- takeScreenshot: CP-16

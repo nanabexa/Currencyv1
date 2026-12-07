@@ -14,7 +14,7 @@ tags:
 
 - tapOn: "Monto.*"
 - eraseText: 10
-- inputText: "1000.00"
+- inputText: "1000."
 - hideKeyboard
 # Vigencia: se deja la fecha por defecto (hoy) y se conserva el ahorro actual
 - tapOn: "Conservar"
@@ -22,6 +22,10 @@ tags:
     element: "Guardar cambios"
 - tapOn: "Guardar cambios"
 - waitForAnimationToEnd
+- takeScreenshot: CP-16-tras-guardar
+# El diálogo debe cerrarse al guardar (si sigue abierto, el cambio no se guardó)
+- assertNotVisible: "Editar salario"
+# Ingresos debe mostrar el nuevo monto
 - assertVisible: ".*1000.00.*"
 # Con ahorro 20 % y fijos 300.00: ahorro 200.00 y variables 500.00
 # AJUSTAR: si el periodo en curso conserva el salario anterior, aquí seguirá 176.00 / 404.00

@@ -13,7 +13,10 @@ tags:
 - tapOn: "Eliminar"
 # Si la app pide confirmación, se confirma: aun así el único salario no debe borrarse
 - tapOn:
-    text: "Eliminar"
+    text: "Sí,eliminar"
+    optional: true
+- tapOn:
+    text: "Cancelar"
     optional: true
 - tapOn:
     text: "Cancelar"
@@ -21,6 +24,6 @@ tags:
 - waitForAnimationToEnd
 # AJUSTAR: texto real del mensaje que impide la eliminación
 # El salario sigue en la lista de Ingresos
-- assertVisible: "Fuentes de salario"
+- assertVisible: "Fuentes de salario.*"
 - assertVisible: ".*880.00.*"
 - takeScreenshot: CP-17

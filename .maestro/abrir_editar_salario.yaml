@@ -8,7 +8,7 @@ appId: com.grupo2.currencyv1
     commands:
       - tapOn:
           text: "(Mensual|Quincenal).*"
-          below: "Fuentes de salario"
+          below: "Fuentes de salario.*"
       - waitForAnimationToEnd
       - extendedWaitUntil:
           visible: "Editar salario"
